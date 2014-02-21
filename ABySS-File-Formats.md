@@ -1,10 +1,12 @@
 + [Adj](#wiki-adj)
 + [AGP](#wiki-agp)
++ [ASQG](#wiki-asqg)
 + [CSV](#wiki-csv)
 + [Dist](#wiki-dist)
 + [Dist.dot](#wiki-distdot)
 + [Dot](#wiki-dot)
 + [FA](#wiki-fa)
++ [FAI](#wiki-fai)
 + [Hist](#wiki-hist)
 + [MD](#wiki-md)
 + [Path](#wiki-path)
@@ -14,7 +16,11 @@
 
 Adj
 ===
+
 Sequence overlap graph in ABySS *adj* (adjacency) format.
+
+See the [ABySS dot][abyssdot] file format for a description of a
+sequence overlap graph.
 
 Example:
 
@@ -46,6 +52,13 @@ AGP
 
 [NCBI GenBank Accessioned Golden Path][agp]
 
+ASQG
+====
+
+Sequence overlap graph in [SGA][sga] [ASQG][asqg] format
+
+ABySS can read and write [ASQG][asqg] files.
+
 CSV
 ===
 
@@ -59,17 +72,190 @@ Distance estimates in ABySS *dist* format (similar to *adj* format)
 Dist.dot
 ========
 
-Distance estimates in [Graphviz dot][dot] format
+Distance estimate graph in [Graphviz dot][dot] format
+
+This file format is an extensions of the [ABySS dot][abyssdot]
+file format for sequence overlap graphs.
+
+| Edge property | Description                    |
+|---------------|--------------------------------|
+| d             | Distance (bp)                  |
+| e             | Estimated error (bp)           |
+| n             | Number of supporting fragments |
+
+Example
+-------
+
+The estimated distance from A+ to B+ is 100 bp with an estimated error
+of 5 bp and is supported by 10 read pairs:
+```dot
+"A+" -> "B+" [d=100 e=5 n=10]
+```
 
 Dot
 ===
 
 Sequence overlap graph in [Graphviz dot][dot] format
 
+As a sequence overlap graph is primarily a graph, ABySS uses an
+existing graph file format, the [GraphViz DOT][dotwiki] file format.
+The [GraphViz DOT syntax][dot] is well defined and implemented by a
+number of existing graph tools. Below is described how ABySS
+represents a sequence overlap graph using a subset of the GraphViz DOT
+language.
+
+Representation
+--------------
+
++ Sequences are represented by vertices and overlaps by directed edges.
++ A sequence is represented by two vertices: one vertex for the
+  sequence itself and one for its reverse complement, which are named
+  "A+" and "A-" respectively for a sequence named "A".
++ A directed edge represents an overlap of two sequences.
+  ```dot
+  "A+" -> "B+"
+  ```
+  indicates that a suffix of A matches a prefix of B.
+
+Example
+-------
+
+Consider the following simple graph of four sequences (vertices) and
+three overlaps (edges).
+
+```
+A --> B
+  \
+   \
+C --> D
+```
+
+The DOT graph is:
+
+```dot
+digraph g {
+"A+" -> "B+"
+"A+" -> "D+"
+"C+" -> "D+"
+}
+```
+
+Reverse complement
+------------------
+
+When the contig A overlaps the reverse complement of B, it's shown like
+so:
+```dot
+"A+" -> "B-"
+```
+
+Just as every vertex was a twin, every edge has a twin. The existence of
+an edge (u, v) implies the existence of an edge (v-, u-), where x-
+denotes the reverse complement of x.
+
+The following pairs of edges are equivalent:
+
+```dot
+"A+" -> "B+"  "B-" -> "A-"
+"C+" -> "D-"  "D+" -> "C-"
+"E-" -> "F+"  "F-" -> "E+"
+```
+
+Vertex and edge properties
+--------------------------
+
+Vertices and edges may be augmented with properties. For example, The
+length of the contig A is 100 bp:
+```dot
+"A+" [l=100]
+```
+
+The sequences "A+" and "B+" overlap by 100 bp.
+```dot
+"A+" -> "B+" [d=-100]
+```
+
+ABySS represents an overlap with a negative distance and a gap with a
+positive distance. In this manner, the length of a path through the
+graph is the sum of the vertex lengths and edge distances.
+
+The type (integer, float or string) of a property is evident from its
+format.
+
++ `[l=100]` is an integer
++ `[c=3.5]` is a float
++ `[s="ABC"]` is a string
+
+For a De Bruijn graph where all overlaps are exactly k-1 bp, a default
+edge property may be used. e.g. both overlaps below are 31 bp.
+
+```dot
+digraph g {
+edge [d=-31]
+"A+" -> "B+"
+"B+" -> "C+"
+}
+```
+
+The contig sequences are stored in a separate indexed [FASTA][fasta] file
+([.fai][fai]).
+
+Existing tools
+--------------
+
+Using a standard file format has the advantage of giving immediate
+access to existing tools. For example...
+
++ Render the graph for visualization
+  ```sh
+  dot -Tpng in.dot -o out.png
+  ```
++ Count the number of vertices and edges
+  ```sh
+  gc g.dot
+  ```
++ Count the number of connected components
+  ```sh
+  gc -c g.dot
+  ```
++ Separate the connected components into separate files
+  ```sh
+  ccomps -x in.dot -o out.dot
+  ```
++ Remove any contigs with less than 5 coverage (where c is the
+  coverage property)
+  ```sh
+  gvpr -i 'N[c>=5]' in.dot >out.dot
+  ```
++ Calculate the distance from a source vertex to all other vertices
+  ```sh
+  dijkstra "A+" in.dot >out.dot
+  ```
+
+File format conversion
+----------------------
+
+ABySS includes a tool, `abyss-todot`, to convert between sequence
+overlap graph formats, including [SGA ASQG][asqg], [SAM][sam] and
+[ABySS ADJ][adj].
+
 FA
 ==
 
 Contig and scaffold sequences in [FASTA][fasta] format
+
+FAI
+===
+
+An [index][fai] of sequences in [FASTA][fasta] format
+
+| Column | Description                          |
+|--------|--------------------------------------|
+| 1      | Name of the sequence                 |
+| 2      | Length of the sequence               |
+| 3      | Offset of the first base in the file |
+| 4      | Number of bases in each line         |
+| 5      | Number of bytes in each line         |
 
 Hist
 ====
@@ -140,10 +326,16 @@ Tab
 
 Tabular data in [tab-separated values][tsv] format, including a one-line header
 
+[abyssdot]: #wiki-dot
+[adj]: #wiki-adj
 [agp]: http://www.ncbi.nlm.nih.gov/projects/genome/assembly/agp/AGP_Specification.shtml
+[asqg]: https://groups.google.com/forum/#!msg/sga-users/rInkDEUof-I/n5tKTEqPXEUJ
 [csv]: https://en.wikipedia.org/wiki/Comma-separated_values
 [dot]: http://www.graphviz.org/content/dot-language
+[dotwiki]: http://en.wikipedia.org/wiki/DOT_language
+[fai]: #wiki-fai
 [fasta]: https://en.wikipedia.org/wiki/FASTA_format
 [md]: https://help.github.com/articles/markdown-basics
 [sam]: http://samtools.sourceforge.net/SAMv1.pdf
+[sga]: https://github.com/jts/sga
 [tsv]: https://en.wikipedia.org/wiki/Tab_separated_values
