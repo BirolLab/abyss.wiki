@@ -21,7 +21,7 @@ An ``.adj`` file consists of 3 fields per line, separated by semicolons (';').
 
 The first field (e.g. "28 51 3854") provides information about the subject sequence and consist of 3 parts: ``<SEQ_ID> <SEQ_LEN> <KMERS>``, where ``SEQ_ID`` is a unique identifier for the sequence assigned by ABySS, ``SEQ_LEN`` is the length of the sequence in bases, and ``KMERS`` is the number of KMERS that mapped to the sequence during assembly (i.e. the sum of kmer multiplicities for each kmer in the sequence.)  
 
-The second and third fields (e.g. "3193- 56- [d=-23]", "3681-") list the ``SEQ_ID`` of sequences that overlap the subject sequence. Each field consists of a list of whitespace-separated ``SEQ_ID``, each of which has a ``+`` or ``-`` suffix to indicate the sense of the sequence that produces the overlap. The +/- sense of a given sequence is determined by the form it takes in the FASTA file corresponding to the ``.adj`` file.  Given the naming conventions of the ABySS output files, this correspondence should usually be clear (e.g. "myassembly-1.adj" corresponds to "myassembly-1.fa"). The sense of the sequence listed in the FASTA file is considered to be the ``+`` sense.  By default, the length of the overlap between two sequences is assumed to be k - 1 bases.  If this not the case, an additional distance specifier (e.g. "[d=-23]") must be inserted following the ``SEQ_ID`` to indicate that the overlap is of a different length. A negative distance value indicates the overlap size in bases, whereas a positive distance indicates a gap size in bases.  
+The second and third fields (e.g. "3193- 56- [d=-23]", "3681-") list the ``SEQ_ID`` of sequences that overlap the subject sequence. Each field consists of a list of whitespace-separated ``SEQ_ID``, each of which has a ``+`` or ``-`` suffix to indicate the sense of the sequence that produces the overlap. The +/- sense of a given sequence is determined by the form it takes in the FASTA file corresponding to the ``.adj`` file.  Using the naming conventions of the ABySS output files, this correspondence should usually be clear (e.g. "myassembly-1.adj" corresponds to "myassembly-1.fa"). The sense of the sequence listed in the FASTA file is considered to be the ``+`` sense.  By default, the length of the overlap between two sequences is assumed to be k - 1 bases.  If this not the case, an additional distance specifier (e.g. "[d=-23]") must be inserted following the ``SEQ_ID`` to indicate that the overlap is of a different length. A negative distance value indicates the overlap size in bases, whereas a positive distance indicates a gap size in bases.  
 
 It is important to note that the order of the second and third fields is exactly the opposite of what one would expect; the second field lists sequences that overlap the subject sequence on the _right_ side and the third field lists sequences that overlap the subject sequence on the _left_ side.
 
@@ -86,6 +86,35 @@ SAM
 ===
 
 Reads aligned to contig/scaffold sequences in [Sequence Alignment/Map][sam] format
+
+Example:
+
+```
+@SQ     SN:5105 LN:122
+@SQ     SN:5106 LN:92
+@SQ     SN:5107 LN:186
+*       161     4       1       32      6S32M63S        77      1       77      *       *
+*       161     4       1       32      40S32M29S       215     1       134     *       *
+*       129     4       1       32      69S32M  358     1       50      *       *
+*       161     4       1       31      31M70S  1390    1       34      *       *
+*       161     4       1       32      6S32M63S        1390    1       46      *       *
+*       161     4       1       32      6S32M63S        77      1       59      *       *
+*       161     4       1       32      6S32M63S        77      1       55      *       *
+*       177     4       1       32      58S32M11S       147     1       13      *       *
+*       161     4       1       30      13S30M58S       77      1       60      *       *
+```
+
+The SAM format is used by ABySS to describe alignments of reads to assembled sequences at different stages of the assembly.  As of ABySS version 1.3.8, the reads are aligned to the assembled sequences twice: once during the construction of the contigs, and once during the construction of the scaffolds.
+
+By default, ABySS omits field 1 (QNAME, the ID of the aligned sequence), field 10 (SEQ, the aligned sequence), and field 11 (QUAL, the quality string of the aligned sequence) from any generated SAM data, placing a ``*`` in these fields instead.  This is done because the fields are not needed by ABySS to calculate distances estimates, and omitting the fields greatly reduces the size of the SAM data. (To generate SAM data that contains all of fields, ABySS may be compiled with the ``--enable-samseqqual`` during the ``configure`` stage.)
+
+The ABySS assembly pipeline does not generate any output SAM files by default, because the files tend to be very large.  Instead, ABySS streams the SAM data through a Unix command pipeline to generate the distance estimates that are used to link contigs and scaffolds. Only the distance estimates are saved to disk (``.dist`` and ``.dist.dot`` files). However, an ABySS user may force generation of output SAM files by specifying the "pe-sam" and/or "mp-sam" targets on the "abyss-pe" commandline, e.g.
+
+```
+abyss-pe name=myassembly k=40 in='read1.fastq read2.fastq' pe-sam mp-sam scaffolds
+```
+
+The "pe-sam" and "mp-sam" targets will generate the files ``myassembly-3.sam.gz`` and ``myassembly-6.sam.gz``, respectively. There are also "pe-bam" and "mp-bam" targets if the user wishes to generate equivalent BAM (compressed SAM) files.  See the ``abyss-pe`` man page for more info.
 
 Stats
 =====
