@@ -88,6 +88,7 @@ Example
 
 The estimated distance from A+ to B+ is 100 bp with an estimated error
 of 5 bp and is supported by 10 read pairs:
+
 ```dot
 "A+" -> "B+" [d=100 e=5 n=10]
 ```
@@ -112,6 +113,7 @@ Representation
   sequence itself and one for its reverse complement, which are named
   "A+" and "A-" respectively for a sequence named "A".
 + A directed edge represents an overlap of two sequences.
+
   ```dot
   "A+" -> "B+"
   ```
@@ -145,6 +147,7 @@ Reverse complement
 
 When the contig A overlaps the reverse complement of B, it's shown like
 so:
+
 ```dot
 "A+" -> "B-"
 ```
@@ -166,11 +169,13 @@ Vertex and edge properties
 
 Vertices and edges may be augmented with properties. For example, The
 length of the contig A is 100 bp:
+
 ```dot
 "A+" [l=100]
 ```
 
 The sequences "A+" and "B+" overlap by 100 bp.
+
 ```dot
 "A+" -> "B+" [d=-100]
 ```
@@ -207,27 +212,33 @@ Using a standard file format has the advantage of giving immediate
 access to existing tools. For example...
 
 + Render the graph for visualization
+
   ```sh
   dot -Tpng in.dot -o out.png
   ```
 + Count the number of vertices and edges
+
   ```sh
   gc g.dot
   ```
 + Count the number of connected components
+
   ```sh
   gc -c g.dot
   ```
 + Separate the connected components into separate files
+
   ```sh
   ccomps -x in.dot -o out.dot
   ```
 + Remove any contigs with less than 5 coverage (where c is the
   coverage property)
+
   ```sh
   gvpr -i 'N[c>=5]' in.dot >out.dot
   ```
 + Calculate the distance from a source vertex to all other vertices
+
   ```sh
   dijkstra "A+" in.dot >out.dot
   ```
