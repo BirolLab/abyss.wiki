@@ -82,7 +82,7 @@ Scaffolds in ABySS PATH format
 
 If the line is composed of a single identifier, the specified contig is removed from the assembly. Otherwise, the first column of the line is the ID of the new scaffold, and the remainder of the line is a sequence of contig IDs and their orientation.
 
-SAM
+SAM/BAM
 ===
 
 Reads aligned to contig/scaffold sequences in [Sequence Alignment/Map][sam] format
