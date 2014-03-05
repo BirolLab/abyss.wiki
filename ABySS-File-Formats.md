@@ -340,7 +340,7 @@ Tabular data in [tab-separated values][tsv] format, including a one-line header
 [abyssdot]: #wiki-dot
 [adj]: #wiki-adj
 [agp]: http://www.ncbi.nlm.nih.gov/projects/genome/assembly/agp/AGP_Specification.shtml
-[asqg]: https://groups.google.com/forum/#!msg/sga-users/rInkDEUof-I/n5tKTEqPXEUJ
+[asqg]: https://github.com/jts/sga/wiki/ASQG-Format
 [csv]: https://en.wikipedia.org/wiki/Comma-separated_values
 [dot]: http://www.graphviz.org/content/dot-language
 [dotwiki]: http://en.wikipedia.org/wiki/DOT_language
