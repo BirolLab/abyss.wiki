@@ -1,4 +1,4 @@
-1. I am getting an error that says ``Kmer::setLength(unsigned int): Assertion `length <= 64' failed``
+1. *I am getting an error that says ``Kmer::setLength(unsigned int): Assertion `length <= 64' failed``*
 
    ABySS has a compile-time parameter for the maximum value of k. As of ABySS 1.3.7, the maximum k value is 64 by    default. In order to do assemblies with higher k values you must compile ABySS from source and use the ``--enable-maxk`` option during the ``configure`` step, i.e.
 
@@ -29,7 +29,7 @@ which ABYSS-P
 /home/joe/abyss-1.3.7/maxk_96/bin/abyss-pe k=96 name=assembly in='read1.fastq read2.fastq'
 ```
 
-2. My ABySS assembly jobs hang when I run them with high k values! (e.g. k=250)
+2. *My ABySS assembly jobs hang when I run them with high k values! (e.g. k=250)*
 
    The way that OpenMPI handles messages changes when the message sizes exceeded a certain size called the "eager send limit".  In ABySS, message size depends directly on k, and when the eager send limit is exceeded, assembly jobs will deadlock.
 
