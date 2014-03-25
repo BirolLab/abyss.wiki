@@ -28,3 +28,24 @@ PATH=/home/joe/bin:$PATH
 which ABYSS-P
 /home/joe/abyss-1.3.7/maxk_96/bin/abyss-pe k=96 name=assembly in='read1.fastq read2.fastq'
 ```
+
+2. My ABySS assembly jobs hang when I run them with high k values! (e.g. k=250)
+
+   The way that OpenMPI handles messages changes when the message sizes exceeded a certain size called the "eager send limit".  In ABySS, message size depends directly on k, and when the eager send limit is exceeded, assembly jobs will deadlock.
+
+   The best workaround for this problem is to explicitly set the eager send limit. This can be done by setting an environment variable called ``mpirun`` in your cluster job script.
+
+   Example:
+
+   ```
+#!/bin/sh
+PATH=/home/joe/abyss-1.3.7/maxk_96/bin:$PATH
+export mpirun="mpirun --mca btl_sm_eager_limit 16000 --mca btl_openib_eager_limit 16000"
+abyss-pe k=96 name=assembly in='read1.fastq read2.fastq'
+```   
+
+   The values for the ``btl_sm_eager_limit`` and ``btl_openib_eager_limit`` are in bytes. The formula for determining the appropriate value is 
+
+  ```
+eager_limit >= (max_k/4 + 32) * 100
+```
