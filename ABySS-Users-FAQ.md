@@ -44,7 +44,7 @@ export mpirun="mpirun --mca btl_sm_eager_limit 16000 --mca btl_openib_eager_limi
 abyss-pe k=96 name=assembly in='read1.fastq read2.fastq'
 ```   
 
-   The values for the ``btl_sm_eager_limit`` and ``btl_openib_eager_limit`` are in bytes. The formula for determining the appropriate value is 
+   The values for the ``btl_sm_eager_limit`` and ``btl_openib_eager_limit`` are in bytes, and it is usually fine to set them both to the same value.  The formula for determining the appropriate value is: 
 
   ```
 eager_limit >= (max_k/4 + 32) * 100
