@@ -49,3 +49,11 @@ abyss-pe k=96 name=assembly in='read1.fastq read2.fastq'
   ```
 eager_limit >= (max_k/4 + 32) * 100
 ```
+
+3. My ABySS MPI job with a large number of processors (over 1000) is using much more memory than expected. What's up?
+
+   The default parameters of Open MPI allocate a large amount of memory to communication buffers. The following options will reduce the amount of memory allocated to buffers.
+
+   ```
+mpirun --mca btl_openib_receive_queues X,128,256,192,128:X,4096,256,128,32:X,12288,256,128,32:X,65536,256,128,3
+```
