@@ -6,9 +6,9 @@ PathOverlap is inside-ABySS-executable that creates a `.dot` file out of a match
 
 where 'K' is your k value.
 
-# Use some filters in Gephi
+# Apply Layout Algorithms in Gephi
 
-1. Without using any filter, this is a typical look of your graph :(
+1. By default, `your_graph.dot` will look similar to this:
 ![](https://github.com/mimiko/pics/blob/master/gephi/1_none.png)
 
 2. Fruchterman Reingold
