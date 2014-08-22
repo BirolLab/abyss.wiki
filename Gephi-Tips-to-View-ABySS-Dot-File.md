@@ -1,11 +1,3 @@
-# Prepare .dot file in ABySS
-
-PathOverlap is inside-ABySS-executable that creates a `.dot` file out of a matching pair of `.adj` and `.path` files. Syntax is like this:
-
-    PathOverlap --overlap --dot -k K example.adj example.path > your_graph.dot
-
-where 'K' is your k value.
-
 # Apply Layout Algorithms in Gephi
 
 1. By default, `your_graph.dot` will look similar to this:
