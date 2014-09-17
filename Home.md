@@ -9,6 +9,6 @@ If you are having issues, please see the [ABySS Users FAQ](https://github.com/bc
 Report bugs and suggest features on the [GitHub issue tracker](https://github.com/bcgsc/abyss/issues) or the ABySS mailing list.
 
 Happy assembling!  
-[Shaun Jackman](http://www.jackmanclan.ca/shaun)  
+[Shaun Jackman](http://sjackman.ca/)  
 Computational Biologist  
 [Canada's Michael Smith Genome Sciences Centre](http://www.bcgsc.ca)
