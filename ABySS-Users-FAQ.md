@@ -57,3 +57,11 @@ eager_limit >= (max_k/4 + 32) * 100
    ```
 mpirun --mca btl_openib_receive_queues X,128,256,192,128:X,4096,256,128,32:X,12288,256,128,32:X,65536,256,128,3
 ```
+
+4. My ABySS assembly fails and I get an error that says "abyss-fixmate: error: All reads are mateless. This can happen when first and second read IDs do not match."
+
+   During the contig and scaffold stages of an assembly, ABySS aligns the paired end reads to the sequences that have been assembled so far (e.g. unitigs), so that it can link them into larger sequences (e.g. contigs).  In order to be able to do this, ABySS needs to be able to correctly match up reads that belong to the same pair.
+   If you are seeing this error, please check that:
+   1. The input read files are sorted by read name.
+   2. For reads that belong to the same pair, they either have identical names or have the same prefix followed by "/1" and "/2".
+      
