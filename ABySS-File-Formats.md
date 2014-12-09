@@ -289,9 +289,7 @@ Reports in [Markdown][md] format
 Path
 ====
 
-Scaffolds in ABySS PATH format
-
-A PATH file describes how contigs should be joined to form new contigs.
+An ABySS PATH file describes how sequences should be joined to form new sequences.
 
 Example:
 
@@ -316,8 +314,8 @@ Example:
 
 The format consists of two columns separated by a TAB character:
 
-1. ID of concatenated contig
-2. IDs and orientations of contigs to be concatenated (separated by spaces)
+1. ID of joined sequence
+2. list of sequences IDs to be joined (separated by spaces)
 
 For each contig, the '+' orientation is the exact sequence that appears in the FASTA file, while the '-' 
 orientation is the reverse complement of that sequence.  If the line is composed of a single identifier, the specified contig is removed from the assembly.
