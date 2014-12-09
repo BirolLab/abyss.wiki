@@ -291,7 +291,36 @@ Path
 
 Scaffolds in ABySS PATH format
 
-If the line is composed of a single identifier, the specified contig is removed from the assembly. Otherwise, the first column of the line is the ID of the new scaffold, and the remainder of the line is a sequence of contig IDs and their orientation.
+A PATH file describes how contigs should be joined to form new contigs.
+
+Example:
+
+```
+118
+217     3- 140+ 178-
+218     10- 148+
+219     22+ 107-
+220     43- 6+ 73+
+221     51- 158+
+222     52+ 119-
+223     57- 166+ 175-
+224     62- 209-
+225     67- 176-
+226     84- 156-
+227     87- 134-
+228     97- 216-
+229     100+ 129+
+230     102- 21- 188+
+231     174- 27+ 192+
+```
+
+The format consists of two columns separated by a TAB character:
+
+1. ID of concatenated contig
+2. IDs and orientations of contigs to be concatenated (separated by spaces)
+
+For each contig, the '+' orientation is the exact sequence that appears in the FASTA file, while the '-' 
+orientation is the reverse complement of that sequence.  If the line is composed of a single identifier, the specified contig is removed from the assembly.
 
 SAM/BAM
 ===
