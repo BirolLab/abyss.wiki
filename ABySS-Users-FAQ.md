@@ -64,4 +64,7 @@ mpirun --mca btl_openib_receive_queues X,128,256,192,128:X,4096,256,128,32:X,122
    If you are seeing this error, please check that:
    1. The input read files are sorted by read name.
    2. For reads that belong to the same pair, they either have identical names or have the same prefix followed by "/1" and "/2".
-      
+
+5. Why do I count more contigs than `abyss-fac` that are larger than 500 bp?
+
+`abyss-fac` does not count Ns toward the 500 bp, and `samtools faidx` counts all symbols.
