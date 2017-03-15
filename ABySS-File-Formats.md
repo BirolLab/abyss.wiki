@@ -369,7 +369,47 @@ The "pe-sam" and "mp-sam" targets will generate the files ``myassembly-3.sam.gz`
 Stats
 =====
 
-Statistics of contig/scaffold contiguity in [TSV][tsv], [CSV][csv] and [Markdown][md] formats
+Statistics of contig/scaffold contiguity in [TSV][tsv], [CSV][csv] and [Markdown][md] formats.
+
+## Example
+
+| n    | n:500  | L50  | LG50  | NG50   | min   | N80    | N50    | N20    | E-size  | max    | sum     | name
+|------|--------|------|-------|--------|-------|--------|--------|--------|---------|--------|---------|--------------------
+| 64   | 35     | 10   | 9     | 9644   | 720   | 4516   | 9404   | 11669  | 8519    | 15015  | 211449  | HS0674-unitigs.fa
+| 13   | 6      | 2    | 2     | 54743  | 8044  | 54373  | 54743  | 67480  | 51662   | 67480  | 212330  | HS0674-contigs.fa
+| 13   | 6      | 2    | 2     | 54743  | 8044  | 54373  | 54743  | 67480  | 51662   | 67480  | 212330  | HS0674-scaffolds.fa
+| 10   | 10     | 3    | 3     | 32704  | 2380  | 16561  | 32704  | 43251  | 30224   | 43251  | 212330  | HS0674-scaftigs.fa
+
+## Description of rows
+
+Each row represents a FASTA file at each major stage of the assembly.
+
+| Row       | Description
+|-----------|------------
+| Unitigs   | Sequences assembled without using paired-end information
+| Contigs   | Sequences assembled with paired information, scaffolding over sequencing coverage gaps, but not repeats
+| Scaffolds | Sequences assembled with paired information, scaffolding over sequencing coverage gaps and repeats
+| Scaftigs  | Scaffolds broken at any `N` or `n` character
+
+## Description of columns
+
+All the stats other than *n* are computed on sequences of the threshold size or larger, and the threshold size is given in the column header `n:#`, and the smallest sequence at least this threshold size is given in the column `min`. For example, if the column header is `n:500` all the stats except `n` are computed on sequences 500 bp or larger. The sizes of the sequences count only the `ACGTacgt` characters and do not count the IUPAC ambiguity codes, particularly `N`.
+
+| Column | Description
+|--------|------------
+| n      | Total number of sequences
+| n:500  | Number of sequences at least 500 bp
+| L50    | Number of sequences at least the N50 size
+| LG50   | Number of sequences at least the NG50 size
+| NG50   | Half the genome is in sequences of the NG50 size or larger
+| min    | The size of the smallest sequence
+| N80    | At least 80% of the assembly is in sequences of the N80 size or larger
+| N50    | At least half the assembly is in sequences of the N50 size or larger
+| N20    | At least 20% of the assembly is in sequences of the N20 size or larger
+| E-size | The sum of the square of the sequence sizes divided by the assembly size
+| max    | The size of the largest sequence
+| sum    | The sum of the sequence sizes
+| name   | The file name of the assembly
 
 Tab
 ===
