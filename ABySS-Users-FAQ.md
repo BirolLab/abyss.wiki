@@ -76,4 +76,4 @@ If you are seeing this error, please check that:
 
 # 5. Why do I count more contigs than `abyss-fac` that are larger than 500 bp?
 
-`abyss-fac` does not count Ns toward the 500 bp, and `samtools faidx` counts all symbols.
+`abyss-fac` does not count Ns toward the 500 bp, and `samtools faidx` counts all symbols. See the [ABySS stats](https://github.com/bcgsc/abyss/wiki/ABySS-File-Formats#stats) file format.
