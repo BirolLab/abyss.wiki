@@ -1,20 +1,20 @@
-+ [Adj](#wiki-adj)
-+ [AGP](#wiki-agp)
-+ [ASQG](#wiki-asqg)
-+ [CSV](#wiki-csv)
-+ [Dist](#wiki-dist)
-+ [Dist.dot](#wiki-distdot)
-+ [Dot](#wiki-dot)
-+ [FA](#wiki-fa)
-+ [FAI](#wiki-fai)
-+ [GFA](#wiki-gfa)
-+ [GV](#wiki-gv)
-+ [Hist](#wiki-hist)
-+ [MD](#wiki-md)
-+ [Path](#wiki-path)
-+ [SAM/BAM](#wiki-sambam)
-+ [Stats](#wiki-stats)
-+ [Tab](#wiki-tab)
++ [Adj](#adj)
++ [AGP](#agp)
++ [ASQG](#asqg)
++ [CSV](#csv)
++ [Dist](#dist)
++ [Dist.dot](#distdot)
++ [Dot](#dot)
++ [FA](#fa)
++ [FAI](#fai)
++ [GFA](#gfa)
++ [GV](#gv)
++ [Hist](#hist)
++ [MD](#md)
++ [Path](#path)
++ [SAM/BAM](#sambam)
++ [Stats](#stats)
++ [Tab](#tab)
 
 Adj
 ===
@@ -98,7 +98,7 @@ of 5 bp and is supported by 10 read pairs:
 Dot
 ===
 
-Sequence overlap graph in [Graphviz dot][dot] format. The extension [`.gv`](#wiki-gv) is preferred over `.dot`.
+Sequence overlap graph in [Graphviz dot][dot] format. The extension [`.gv`](#gv) is preferred over `.dot`.
 
 As a sequence overlap graph is primarily a graph, ABySS uses an
 existing graph file format, the [GraphViz DOT][dotwiki] file format.
@@ -278,7 +278,7 @@ Sequence overlap graph in [Graphical Fragment Assembly (GFA)][gfa] format.
 GV
 ===
 
-Sequence overlap graph in [Graphviz dot][dot] format. See [Dot](#wiki-dot).
+Sequence overlap graph in [Graphviz dot][dot] format. See [Dot](#dot).
 
 Hist
 ====
@@ -416,14 +416,14 @@ Tab
 
 Tabular data in [tab-separated values][tsv] format, including a one-line header
 
-[abyssdot]: #wiki-dot
-[adj]: #wiki-adj
+[abyssdot]: #dot
+[adj]: #adj
 [agp]: http://www.ncbi.nlm.nih.gov/projects/genome/assembly/agp/AGP_Specification.shtml
 [asqg]: https://github.com/jts/sga/wiki/ASQG-Format
 [csv]: https://en.wikipedia.org/wiki/Comma-separated_values
 [dot]: http://www.graphviz.org/content/dot-language
 [dotwiki]: http://en.wikipedia.org/wiki/DOT_language
-[fai]: #wiki-fai
+[fai]: #fai
 [fasta]: https://en.wikipedia.org/wiki/FASTA_format
 [gfa]: https://github.com/GFA-spec/GFA-spec
 [md]: https://help.github.com/articles/markdown-basics
