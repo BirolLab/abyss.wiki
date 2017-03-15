@@ -7,6 +7,8 @@
 + [Dot](#wiki-dot)
 + [FA](#wiki-fa)
 + [FAI](#wiki-fai)
++ [GFA](#wiki-gfa)
++ [GV](#wiki-gv)
 + [Hist](#wiki-hist)
 + [MD](#wiki-md)
 + [Path](#wiki-path)
@@ -96,7 +98,7 @@ of 5 bp and is supported by 10 read pairs:
 Dot
 ===
 
-Sequence overlap graph in [Graphviz dot][dot] format
+Sequence overlap graph in [Graphviz dot][dot] format. The extension [`.gv`](#wiki-gv) is preferred over `.dot`.
 
 As a sequence overlap graph is primarily a graph, ABySS uses an
 existing graph file format, the [GraphViz DOT][dotwiki] file format.
@@ -268,6 +270,16 @@ An [index][fai] of sequences in [FASTA][fasta] format
 | 4      | Number of bases in each line         |
 | 5      | Number of bytes in each line         |
 
+GFA
+===
+
+Sequence overlap graph in [Graphical Fragment Assembly (GFA)][gfa] format.
+
+GV
+===
+
+Sequence overlap graph in [Graphviz dot][dot] format. See [Dot](#wiki-dot).
+
 Hist
 ====
 
@@ -373,6 +385,7 @@ Tabular data in [tab-separated values][tsv] format, including a one-line header
 [dotwiki]: http://en.wikipedia.org/wiki/DOT_language
 [fai]: #wiki-fai
 [fasta]: https://en.wikipedia.org/wiki/FASTA_format
+[gfa]: https://github.com/GFA-spec/GFA-spec
 [md]: https://help.github.com/articles/markdown-basics
 [sam]: http://samtools.sourceforge.net/SAMv1.pdf
 [sga]: https://github.com/jts/sga
