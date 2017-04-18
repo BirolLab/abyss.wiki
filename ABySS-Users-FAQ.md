@@ -69,10 +69,12 @@ mpirun --mca btl_openib_receive_queues X,128,256,192,128:X,4096,256,128,32:X,122
 # 4. My ABySS assembly fails and I get an error that says `abyss-fixmate: error: All reads are mateless. This can happen when first and second read IDs do not match.`
 
 During the contig and scaffold stages of an assembly, ABySS aligns the paired end reads to the sequences that have been assembled so far (e.g. unitigs), so that it can link them into larger sequences (e.g. contigs).  In order to be able to do this, ABySS needs to be able to correctly match up reads that belong to the same pair.
-If you are seeing this error, please check that:
+If you are seeing this error, please check that either
 
-1. The input read files are sorted by read name.
-2. For reads that belong to the same pair, they either have identical names or have the same prefix followed by `/1` and `/2`.
+1. Both reads from a pair have identical FASTQ IDs (first word of line beginning with `@`), OR
+2. Both reads from a pair have identical FASTQ IDs followed by `/1` and `/2`, respectively.
+
+It is actually not required for the sequences in the read 1 and read 2 files to be sorted in the same order, but it is strongly recommended because it reduces the memory usage of `abyss-fixmate`. (In the majority of cases, the sequences in the read 1 and read 2 files will already be sorted in the same order anyway.)
 
 # 5. Why do I count more contigs than `abyss-fac` that are larger than 500 bp?
 
