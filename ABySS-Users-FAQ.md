@@ -60,3 +60,21 @@ It is actually not required for the sequences in the read 1 and read 2 files to 
 # 5. Why do I count more contigs than `abyss-fac` that are larger than 500 bp?
 
 `abyss-fac` does not count Ns toward the 500 bp, and `samtools faidx` counts all symbols. See the [ABySS stats](https://github.com/bcgsc/abyss/wiki/ABySS-File-Formats#stats) file format.
+
+# 6. Why does ABySS crash with a segmentation fault during ABYSS-P with Open MPI 3.x?
+
+With Open MPI 3.x, you may see a segmentation fault similar to this one:
+
+```
+[hpce705:162958] *** Process received signal ***
+[hpce705:162958] Signal: Segmentation fault (11)
+[hpce705:162958] Signal code:  (128)
+[hpce705:162958] Failing at address: (nil)
+[hpce705:162958] [ 0] /gsc/btl/linuxbrew/lib/libc.so.6(+0x33070)[0x7f7b4c627070]
+[hpce705:162958] [ 1] /gsc/btl/linuxbrew/Cellar/open-mpi/3.1.0/lib/openmpi/mca_btl_vader.so(+0x4bde)[0x7f7b40b8fbde]
+[hpce705:162958] [ 2] /gsc/btl/linuxbrew/lib/libopen-pal.so.40(opal_progress+0x2c)[0x7f7b4be5f60c]
+[hpce705:162958] [ 3] /gsc/btl/linuxbrew/lib/libmpi.so.40(PMPI_Request_get_status+0x74)[0x7f7b4d2abb54]
+[hpce705:162958] [ 4] ABYSS-P[0x40dcec]
+```
+
+Try using Open MPI 2.1.3. If that crashes as well, try using the shared-memory (`sm`) BTL rather than the default `vader` BTL by adding to your `abyss-pe` command line `mpirun='/path/to/openmpi-2.1.3/mpirun --mca btl self,sm'`.
