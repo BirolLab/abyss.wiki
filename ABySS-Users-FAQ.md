@@ -6,17 +6,17 @@
 4. My ABySS assembly fails and I get an error that says `abyss-fixmate: error: All reads are mateless. This can happen when first and second read IDs do not match.`
 5. Why do I count more contigs than `abyss-fac` that are larger than 500 bp?
 
-# 1. I am getting an error that says ``Kmer::setLength(unsigned int): Assertion `length <= 64' failed``
+# 1. I am getting an error that says ``Kmer::setLength(unsigned int): Assertion `length <= 128' failed``
 
-ABySS has a compile-time parameter for the maximum value of k. As of ABySS 1.3.7, the maximum k value is 64 by    default. In order to do assemblies with higher k values you must compile ABySS from source and use the ``--enable-maxk`` option during the ``configure`` step, i.e.
+ABySS has a compile-time parameter for the maximum value of k. As of ABySS 2.0.0, the maximum k value is 128 by    default. In order to do assemblies with higher k values you must compile ABySS from source and use the `--enable-maxk` option during the `configure` step, i.e.
 
 ```
-$ ./configure --enable-maxk=128
+$ ./configure --enable-maxk=192
 $ make
 $ make install
 ```
 
-The value of ``--enable-maxk`` should be a multiple of 32.  ABySS needs to know the maximum value of k so that it can minimize the amount of memory it uses to represent the de Bruijn graph.  If memory usage is not a concern, you may set ``--enable-maxk`` as high as you like.
+The value of `--enable-maxk` should be a multiple of 32.  ABySS needs to know the maximum value of k so that it can minimize the amount of memory it uses to represent the de Bruijn graph.  If memory usage is not a concern, you may set `--enable-maxk` as high as you like.
 
 # 2. My ABySS assembly jobs hang when I run them with high k values! (e.g. k=250)
 
@@ -78,3 +78,11 @@ With Open MPI 3.x, you may see a segmentation fault similar to this one:
 ```
 
 Try using Open MPI 2.1.3. If that crashes as well, try using the shared-memory (`sm`) BTL rather than the default `vader` BTL by adding to your `abyss-pe` command line `mpirun='/path/to/openmpi-2.1.3/mpirun --mca btl self,sm'`.
+
+# 6. How much memory does ABySS use?
+
+The most memory intensive step of ABySS is the initial de Bruijn graph assembly step. Bloom filter ABySS (`abyss-bloom-dbg`) uses the amount of memory specified by the `-b, --bloom-size` option, plus some overhead.
+
+Hash table ABySS (`ABYSS` and `ABYSS-P`) uses (8 + maxk / 4) &middot; *n* bytes of RAM, plus some overhead, where *n* is the number of distinct *k*-mers. You may use [ntCard](https://github.com/bcgsc/ntCard) to count the number of distinct *k*-mers in the data set, which is reported as `F0`. For example, if ntCard reports `F0 3000000000` &hellip;
+
+(8 + maxk / 4) &sdot; n = (8 + 128 / 4) &sdot; 3e9 = 120 GB of RAM
