@@ -5,6 +5,7 @@
 3. My ABySS MPI job with a large number of processors (over 1000) is using much more memory than expected. What's up?
 4. My ABySS assembly fails and I get an error that says `abyss-fixmate: error: All reads are mateless. This can happen when first and second read IDs do not match.`
 5. Why do I count more contigs than `abyss-fac` that are larger than 500 bp?
+6. How much memory does ABySS use?
 
 # 1. I am getting an error that says ``Kmer::setLength(unsigned int): Assertion `length <= 128' failed``
 
