@@ -91,4 +91,4 @@ Hash table ABySS (`ABYSS` and `ABYSS-P`) uses (8 + maxk / 4) &middot; *n* bytes 
 
 # 7. What are the lower case characters in my assembly?
 
-Lower case characters represent positions where ABySS is unsure of the precise sequence at that location. The uncertainty could be due to heterozygous sequence or a collapsed repeat. Polishing your assembly using a tool such as Pilon, Racon, or Unicycler-polish will refine the sequence in these uncertain loci.
+Lower case characters represent positions where ABySS is unsure of the precise sequence at that location. The uncertainty could be due to heterozygous sequence or a collapsed repeat. Polishing your assembly using a tool such as Pilon, Racon, ntEdit or Unicycler-polish will refine the sequence in these uncertain loci.
