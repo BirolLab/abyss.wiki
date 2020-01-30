@@ -6,6 +6,7 @@
 4. My ABySS assembly fails and I get an error that says `abyss-fixmate: error: All reads are mateless. This can happen when first and second read IDs do not match.`
 5. Why do I count more contigs than `abyss-fac` that are larger than 500 bp?
 6. How much memory does ABySS use?
+7. What are the lower case characters in my assembly?
 
 # 1. I am getting an error that says ``Kmer::setLength(unsigned int): Assertion `length <= 128' failed``
 
@@ -87,3 +88,7 @@ The most memory intensive step of ABySS is the initial de Bruijn graph assembly 
 Hash table ABySS (`ABYSS` and `ABYSS-P`) uses (8 + maxk / 4) &middot; *n* bytes of RAM, plus some overhead, where *n* is the number of distinct *k*-mers. You may use [ntCard](https://github.com/bcgsc/ntCard) to count the number of distinct *k*-mers in the data set, which is reported as `F0`. For example, if ntCard reports `F0 3000000000` &hellip;
 
 (8 + maxk / 4) &sdot; n = (8 + 128 / 4) &sdot; 3e9 = 120 GB of RAM
+
+# 7. What are the lower case characters in my assembly?
+
+Lower case characters represent positions where ABySS is unsure of the precise sequence at that location. The uncertainty could be due to heterozygous sequence or a collapsed repeat. Polishing your assembly using a tool such as Pilon, Racon, or Unicycler-polish will refine the sequence in these uncertain loci.
